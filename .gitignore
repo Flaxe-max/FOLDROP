@@ -1,0 +1,16 @@
+node_modules/
+www/
+android/
+ios/
+.DS_Store
+checks/
+*.ipa
+*.apk
+*.jks
+*.p12
+*.mobileprovision
+.env*
+*.mobileprovision
+*.p8
+*.cer
+.DS_Store
