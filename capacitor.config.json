@@ -1,0 +1,8 @@
+{
+  "appId": "com.feware.foldrop",
+  "appName": "FOLDROP",
+  "webDir": "www",
+  "backgroundColor": "#f7f7fa",
+  "ios": {"contentInset":"never"},
+  "android": {"adjustMarginsForEdgeToEdge":"auto"}
+}

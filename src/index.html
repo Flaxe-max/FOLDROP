@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#f8f8fa">
+<title>FOLDROP</title>
+<style>
+@font-face{font-family:Barlow;src:url(data:font/woff2;base64,@@FONT@@) format('woff2');font-weight:900;font-display:swap}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+body{margin:0;background:#dfe8f0;color:#09183b;font:900 22px Barlow,sans-serif;overflow:hidden}
+#frame{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 10%,#f8fafc,#c8d7e4)}
+#shell{position:relative;overflow:hidden;background:#f7f7fa;box-shadow:0 14px 50px #263b5540}
+#game{width:390px;height:820px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale));overflow:hidden}
+canvas,section,#overlay{position:absolute;inset:0;width:100%;height:100%}
+[hidden]{display:none!important}
+button{cursor:pointer;background:none;border:0;color:inherit;padding:0;display:flex;align-items:center;justify-content:center;gap:12px;font:inherit;transition:transform .13s}
+button:active{transform:scale(.95)}
+button:focus-visible{outline:3px solid #ff790d;outline-offset:3px}
+svg{display:block;overflow:visible}
+.corner{width:60px;height:60px;position:absolute;top:10px;right:4px}
+#back{right:auto;left:4px}
+#logo{width:354px;margin:91px auto 0}
+h1,p,h2{margin:0;text-align:center}
+p{font-size:29px;letter-spacing:.05px;line-height:1.05;margin-top:15px}
+.primary{height:68px;border-radius:50px;color:white;background:linear-gradient(178deg,#1164ff,#063ddd 75%,#093abd);box-shadow:inset 0 1px 1px #ffffff96,0 3px 0 #002ba4,0 11px 16px -5px #12233d77;text-shadow:0 2px 2px #082e8f80;font-size:27px;width:100%}
+#play{position:absolute;left:32px;bottom:89px;width:326px;height:88px;font-size:48px;gap:19px}
+#play svg{filter:drop-shadow(0 2px 1px #002a8c)}
+#world{display:flex;align-items:center;justify-content:center;position:absolute;bottom:18px;width:100%;font-size:24px}
+#world button{width:58px;height:52px}
+#world span{text-align:center;min-width:119px}
+h1{font-size:29px;line-height:80px;letter-spacing:.3px}
+#hint{display:flex;align-items:center;justify-content:center;gap:15px;position:absolute;bottom:25px;height:62px;width:100%;font-size:24px}
+#hint svg{animation:pulse 1.7s infinite ease-in-out}
+@keyframes pulse{50%{transform:translateY(-3px) scale(.93)}}
+#overlay{display:grid;place-items:center;background:#0614374d;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#sheet{background:#fafafd;border-radius:32px;padding:32px 24px 20px;width:314px;box-shadow:0 18px 48px #02174044;animation:pop .22s ease-out}
+@keyframes pop{from{opacity:.2;transform:translateY(14px)}}
+h2{font-size:34px;margin:0 0 22px}
+#sheet button{height:57px;font-size:22px;width:100%}
+#sheet button+button{margin-top:9px}
+#sheet button:not(.primary){border-radius:28px;background:#ecf0f8}
+#sheet button:last-child:not(.primary){background:transparent}
+#sheet .switch{justify-content:space-between;padding:0 20px}
+.switch b{font:inherit;color:#1058ed}
+#safe{position:absolute;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/*THEME*/
+</style>
+</head>
+<body>
+<div id="safe"></div>
+<div id="frame"><div id="shell"><main id="game">
+<canvas id="art" width="1170" height="2460" aria-hidden="true"></canvas>
+<section id="boot" aria-label="Loading">
+<div id="engine"><svg viewBox="0 0 92 76" width="84" height="70" aria-hidden="true"><path fill="#538aff" d="M9 9H87L73 25H24V67H9Z"/><path fill="#fff" d="M9 9H87L73 25H9ZM32 33H67L53 49H32Z"/><path fill="#2d58ed" d="M9 25H24V41Z"/></svg>FeWare<b>ENGINE</b></div>
+<div id="land"><img id="vista" src="data:image/webp;base64,@@LOAD@@" alt=""><footer>LOADING<div><i id="bar"></i></div></footer></div></section>
+<section id="menu" hidden>
+<button id="shelf" class="corner" aria-label="Levels"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="1" width="9" height="9" rx="3"/><rect x="14" y="1" width="9" height="9" rx="3"/><rect x="1" y="14" width="9" height="9" rx="3"/><rect x="14" y="14" width="9" height="9" rx="3"/></svg><span id="levelLabel"></span></button>
+<button class="corner" id="settings" aria-label="Settings"><svg viewBox="0 0 32 32" width="34" height="34"><path fill="currentColor" fill-rule="evenodd" d="M13 1H19L20 5 23 6.4 27 5 30 10 27 13 27 18 30 21 27 27 23 25.5 20 27 19 31H13L12 27 9 25.5 5 27 2 21 5 18V13L2 10 5 5 9 6.4 12 5ZM21.5 16a5.5 5.5 0 1 0-11 0 5.5 5.5 0 1 0 11 0"/></svg></button>
+<svg id="logo" viewBox="0 0 360 90" role="img" aria-label="FOLDROP">
+<defs>
+<linearGradient id="fold" x2="0" y2="1"><stop stop-color="#062879"/><stop offset=".36" stop-color="#0642d4"/><stop offset="1" stop-color="#105aff"/></linearGradient>
+<linearGradient id="cap" x2="1" y2="1"><stop stop-color="#5fb4ff"/><stop offset="1" stop-color="#0755f7"/></linearGradient>
+<radialGradient id="gloss" cx=".38" cy=".24" r=".77"><stop stop-color="#ffb03d"/><stop offset=".5" stop-color="#ff7800"/><stop offset=".84" stop-color="#ed4900"/><stop offset="1" stop-color="#bd3700"/></radialGradient>
+</defs>
+<g fill="currentColor" fill-rule="evenodd">
+<path d="M17 44H56L42 64H17Z" fill="#052879"/>
+<path d="M0 24H30V88H0Z" fill="url(#fold)"/>
+<path d="M0 24L20 0H77L56 24Z" fill="url(#cap)" style="filter:drop-shadow(1px 2px 1.6px #041c5477)"/>
+<path d="M119 45a30.5 30.5 0 1 1-61 0 30.5 30.5 0 1 1 61 0M101 45a12.5 13.5 0 1 0-25 0 12.5 13.5 0 1 0 25 0"/>
+<path d="M122 16H140V58H158V74H122Z"/>
+<path d="M161 16H183C224 16 224 74 183 74H161ZM179 32V58H182C199 58 199 32 182 32Z"/>
+<path d="M216 16H241C264 16 271 43 255 54L268 74H247L236 57H234V74H216ZM234 31V44H240C249 44 249 31 240 31Z"/>
+<path d="M313 16H337C367 16 367 59 337 59H331V74H313ZM331 31V44H337C346 44 346 31 337 31Z" transform="translate(39 0) scale(.89 1)"/>
+</g>
+<circle cx="289" cy="45" r="25.4" fill="url(#gloss)" transform="translate(1 0)"/>
+<path d="M277 30Q282 25 290 25" stroke="#fff9ec" stroke-width="5.6" stroke-linecap="round" fill="none"/>
+</svg>
+<p>Don’t move the ball.<br>Move the world.</p>
+<button class="primary" id="play"><svg width="38" height="41" viewBox="0 0 38 41"><path fill="white" d="M3 5Q3 0 8 2L35 18Q39 20.5 35 23L8 39Q3 41 3 36Z"/></svg>PLAY</button>
+<div id="world"><button id="prev" aria-label="Previous world"><svg width="22" height="20" viewBox="0 0 22 20"><path id="chev" d="M9 3L2 10 9 17M20 3L13 10 20 17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="worldName">Paperland</span><button id="next" aria-label="Next world"><svg width="22" height="20" viewBox="0 0 22 20"><use href="#chev" transform="rotate(180 11 10)"/></svg></button></div>
+</section>
+<section id="stage" hidden><div id="steps"></div>
+<h1 id="level">LEVEL 07</h1>
+<button class="corner" id="back" aria-label="Back to menu"><svg width="30" height="28" viewBox="0 0 30 28"><path d="M13 4L3 14 13 24M4 14H26" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+<button class="corner" id="pause" aria-label="Pause"><svg width="24" height="28"><path d="M6 5V23M18 5V23" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></button>
+<div id="hint"><svg width="42" height="58" viewBox="0 0 42 58" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24A14 14 0 1 1 31 20M10 21A9 9 0 1 1 26 18M15 40V17A3.2 3.2 0 0 1 21.4 17V30C22 26 27 26 28 30C30 28 34 29 34 32C37 30 40 32 40 36L39 46Q38 54 31 55H21Q18 55 16 52L6 39Q4 32 10 34Z"/></svg><span id="action">HOLD TO FOLD</span></div>
+</section>
+<div id="overlay" hidden><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="title"><h2 id="title"></h2><p id="caption"></p><div id="options"></div></div></div>
+</main></div></div>
+<script>/*GAME*/</script>
+</body></html>

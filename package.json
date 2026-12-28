@@ -1,0 +1,20 @@
+{
+  "name": "foldrop",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test tests/physics.cjs",
+    "test:ui": "node tests/ui.cjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "7.6.11",
+    "@capacitor/haptics": "7.0.5"
+  },
+  "devDependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/ios": "7.6.11",
+    "@capacitor/cli": "7.6.11",
+    "playwright": "^1.55.0"
+  }
+}
